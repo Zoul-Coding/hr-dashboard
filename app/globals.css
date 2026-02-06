@@ -1,26 +1,53 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tw-animate-css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Base */
+  --color-white: var(--white);
+  --color-black: var(--black);
+
+  /* Background */
+  --color-background-color: var(--background-color);
+
+  /* Brand */
+  --color-main-color: var(--main-color);
+  --color-secondary-color: var(--secondary-color);
+  --color-tertiary-color: var(--tertiary-color);
+
+  /* Text */
+  --color-primary-title-color: var(--primary-title-color);
+  --color-primary-subtitle-color: var(--primary-subtitle-color);
+  --color-secondary-title-color: var(--secondary-title-color);
+  --color-secondary-subtitle-color: var(--secondary-subtitle-color);
+  --color-text-one: var(--color-text-one-root);
+
+  /* UI */
+  --color-border-input: var(--border-color-input);
+  --color-icon: var(--icon);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --background-color: #f3f3f3;
+  --tertiary-color: #161e54;
+  --secondary-color: #ff9b6a;
+  --main-color: #ff5151;
+  --secondary-subtitle-color: #686868;
+  --secondary-title-color: #303030;
+  --primary-subtitle-color: #686868;
+  --primary-title-color: #303030;
+  --border-color-input: #e0e0e0;
+  --icon: #b2b2b2;
+  --color-text-one-root: #b3b3b3;
+}
+
+@layer base {
+  * {
+    @apply border-border-input;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background-color text-black;
+  }
 }
